@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELIX 2026 · Techfest</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140b33;--ink:#f4efff;--pink:#ff4fa3;--ice:#7df9ff;--sun:#ffd166;--mute:#b3a6d9}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);height:900vh;cursor:none;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:0}
+#cur{position:fixed;width:18px;height:18px;border:2px solid var(--ice);border-radius:50%;pointer-events:none;z-index:50;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+#cur.hot{width:56px;height:56px;background:#ff4fa355;border-color:var(--pink)}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;font-family:'Unbounded';font-weight:700;font-size:14px;pointer-events:none}
+header span:last-child{color:var(--mute);font-family:'DM Sans';font-weight:400}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--pink),var(--sun),var(--ice));z-index:11}
+nav{position:fixed;right:2.2vw;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:16px}
+nav i{width:10px;height:10px;border-radius:50%;border:2px solid var(--mute);display:block;transition:.3s;cursor:none}
+nav i.on{background:var(--pink);border-color:var(--pink);transform:scale(1.5)}
+.panel{position:fixed;z-index:5;top:50%;max-width:min(520px,86vw);opacity:0;pointer-events:none;transform:translateY(-50%)}
+.panel.L{left:6vw}.panel.R{right:8vw;text-align:right}
+.panel h2{font-family:'Unbounded';font-weight:900;font-size:clamp(34px,6vw,84px);line-height:1;letter-spacing:-.03em;margin-bottom:22px}
+.panel h2 em{font-style:normal;-webkit-text-stroke:2px var(--ice);color:transparent}
+.panel p{font-size:clamp(15px,1.5vw,19px);line-height:1.6;color:var(--mute);margin-bottom:14px}
+.panel ul{list-style:none}
+.panel li{padding:12px 0;border-top:1px solid #ffffff25;display:flex;justify-content:space-between;gap:20px;font-size:17px}
+.panel li b{font-family:'Unbounded';font-weight:700;font-size:15px}
+.panel li span{color:var(--sun)}
+.R li{flex-direction:row-reverse}
+.hero{left:50%;transform:translate(-50%,-50%);text-align:center;max-width:90vw}
+.hero h1{font-family:'Unbounded';font-weight:900;font-size:clamp(56px,15vw,220px);line-height:.88;letter-spacing:-.05em;background:linear-gradient(100deg,var(--ice),var(--pink) 55%,var(--sun));-webkit-background-clip:text;color:transparent}
+.hero p{margin-top:26px;font-size:clamp(16px,2vw,22px);color:var(--ink)}
+.hero small{display:block;margin-top:40px;color:var(--mute);animation:b 1.6s infinite}
+@keyframes b{50%{transform:translateY(8px)}}
+#count{display:flex;gap:18px;margin:26px 0;justify-content:center}
+#count div{font-family:'Unbounded';font-size:clamp(28px,5vw,60px);font-weight:700}
+#count small{display:block;font:400 12px 'DM Sans';color:var(--mute)}
+.btn{pointer-events:auto;display:inline-block;margin-top:10px;padding:18px 40px;border:0;border-radius:99px;background:var(--pink);color:#fff;font:700 16px 'Unbounded';cursor:none;transition:transform .2s,background .2s}
+.btn:hover{transform:scale(1.08) rotate(-2deg);background:var(--sun);color:var(--bg)}
+#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10;font-size:13px;color:var(--mute);pointer-events:none}
+@media(max-width:700px){body,.btn,nav i{cursor:auto}#cur{display:none}.panel.R{text-align:left;right:auto;left:6vw}.R li{flex-direction:row}}
+@media(prefers-reduced-motion:reduce){.hero small{animation:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="cur"></div>
+<header><span>HELIX / TECHFEST 2026</span><span id="where">Launch</span></header>
+<nav id="nav"></nav>
+<div id="hint">Scroll to fly · hover shapes to wake them · click to fire a shockwave</div>
+
+<section class="panel hero" data-t="0">
+  <h1>HELIX</h1>
+  <p>The 3-day techfest where code, circuits and creativity twist together.</p>
+  <small>scroll to enter the strand ↓</small>
+</section>
+
+<section class="panel L" data-t="0.2" data-name="Events">
+  <h2>Build.<br><em>Break.</em><br>Win.</h2>
+  <ul>
+    <li><b>HexHack</b><span>36-hr hackathon</span></li>
+    <li><b>Robo Rumble</b><span>bot combat arena</span></li>
+    <li><b>Capture the Flag</b><span>cyber showdown</span></li>
+  </ul>
+</section>
+
+<section class="panel R" data-t="0.4" data-name="Workshops">
+  <h2>Learn<br>by <em>doing.</em></h2>
+  <p>Hands-on sessions led by engineers from industry and research labs. Bring a laptop, leave with a working project.</p>
+  <ul>
+    <li><b>Generative AI</b><span>Day 1</span></li>
+    <li><b>AR / VR Studio</b><span>Day 2</span></li>
+    <li><b>Quantum 101</b><span>Day 3</span></li>
+  </ul>
+</section>
+
+<section class="panel L" data-t="0.6" data-name="Talks">
+  <h2>Voices<br>from the <em>edge.</em></h2>
+  <p>Founders, researchers and makers share what broke, what worked, and what they're building next. Two keynote stages, one open-mic lab.</p>
+  <ul>
+    <li><b>Keynote stage</b><span>9 am – 5 pm</span></li>
+    <li><b>Demo lab</b><span>all day</span></li>
+  </ul>
+</section>
+
+<section class="panel R" data-t="0.8" data-name="Expo">
+  <h2>Touch<br>the <em>future.</em></h2>
+  <p>60+ student and startup projects: drones, wearables, climate sensors and one very large robot arm.</p>
+  <ul>
+    <li><b>Prize pool</b><span>₹5,00,000</span></li>
+    <li><b>Expected visitors</b><span>10,000+</span></li>
+  </ul>
+</section>
+
+<section class="panel hero" data-t="1" data-name="Register" style="top:50%">
+  <h1 style="font-size:clamp(40px,9vw,120px)">Join the strand.</h1>
+  <div id="count"></div>
+  <button class="btn" id="reg">Register now</button>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const FEST_DATE = new Date('2027-03-12T09:00:00');   // <-- change your fest date here
+const $ = s => document.querySelector(s);
+const PINK=0xff4fa3, ICE=0x7df9ff, SUN=0xffd166, VIOLET=0x7b5cff;
+
+/* ---------- renderer / scene ---------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x140b33);
+scene.fog = new THREE.FogExp2(0x140b33, 0.018);
+const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 400);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.prepend(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,.5));
+const pl = new THREE.PointLight(0xffffff,1.4,80); scene.add(pl);
+
+/* ---------- camera path: a helix the camera rides along ---------- */
+const pts=[];
+for(let i=0;i<=40;i++){
+  const a=i*0.55, r=7;
+  pts.push(new THREE.Vector3(Math.cos(a)*r, Math.sin(a)*r*0.5, 30-i*3.6));
+}
+const path = new THREE.CatmullRomCurve3(pts);
+
+/* ---------- the DNA-like double helix (the "HELIX") ---------- */
+const helix = new THREE.Group(); scene.add(helix);
+const sMat=[new THREE.MeshStandardMaterial({color:PINK,emissive:PINK,emissiveIntensity:.6}),
+            new THREE.MeshStandardMaterial({color:ICE,emissive:ICE,emissiveIntensity:.6})];
+const sGeo=new THREE.SphereGeometry(.28,12,12), rungMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.22});
+const beads=[];
+for(let i=0;i<260;i++){
+  const a=i*.3, z=32-i*.55, R=13;
+  const p1=new THREE.Vector3(Math.cos(a)*R,Math.sin(a)*R*.7,z), p2=new THREE.Vector3(Math.cos(a+Math.PI)*R,Math.sin(a+Math.PI)*R*.7,z);
+  const m1=new THREE.Mesh(sGeo,sMat[0]), m2=new THREE.Mesh(sGeo,sMat[1]);
+  m1.position.copy(p1); m2.position.copy(p2); helix.add(m1,m2); beads.push(m1,m2);
+  if(i%3==0) helix.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1,p2]),rungMat));
+}
+
+/* ---------- star dust ---------- */
+const N=3500, pos=new Float32Array(N*3), col=new Float32Array(N*3), cc=new THREE.Color();
+for(let i=0;i<N;i++){
+  pos.set([(Math.random()-.5)*120,(Math.random()-.5)*80,40-Math.random()*190],i*3);
+  cc.set([PINK,ICE,SUN,0xffffff][i%4]); col.set([cc.r,cc.g,cc.b],i*3);
+}
+const dustGeo=new THREE.BufferGeometry();
+dustGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+dustGeo.setAttribute('color',new THREE.BufferAttribute(col,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({size:.22,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));
+scene.add(dust);
+
+/* ---------- station objects (one per section) ---------- */
+const stations=[]; const panels=[...document.querySelectorAll('.panel')];
+const geos=[
+  new THREE.IcosahedronGeometry(2.6,1),
+  new THREE.TorusKnotGeometry(1.6,.5,120,16),
+  new THREE.OctahedronGeometry(2.6),
+  new THREE.DodecahedronGeometry(2.6),
+  new THREE.TorusGeometry(2,.6,16,48),
+  new THREE.IcosahedronGeometry(2.8,0)
+];
+const hues=[ICE,PINK,SUN,VIOLET,ICE,PINK];
+panels.forEach((p,i)=>{
+  const t=parseFloat(p.dataset.t);
+  const tt=Math.min(t+0.04,1);
+  const base=path.getPoint(tt), ahead=path.getPoint(Math.min(tt+.01,1));
+  const side = i==0?0:(p.classList.contains('L')?1:-1);   // object opposite the text
+  const g=new THREE.Group();
+  const wire=new THREE.Mesh(geos[i],new THREE.MeshBasicMaterial({color:hues[i],wireframe:true}));
+  const core=new THREE.Mesh(geos[i],new THREE.MeshStandardMaterial({color:hues[i],emissive:hues[i],emissiveIntensity:.25,transparent:true,opacity:.35,flatShading:true}));
+  core.scale.setScalar(.96);
+  g.add(wire,core);
+  const dir=new THREE.Vector3().subVectors(ahead,base).normalize();
+  const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0)).normalize();
+  g.position.copy(base).addScaledVector(right,side*(i==0?0:4.2));
+  if(i==0) g.position.copy(base).add(dir.clone().multiplyScalar(14)).y-=0;
+  g.userData={i,wire,core,hue:hues[i],hover:0,pulse:0,spin:.2+i*.05};
+  g.traverse(o=>o.userData.root=g);
+  scene.add(g); stations.push(g);
+});
+
+/* ---------- shockwave rings ---------- */
+const rings=[];
+function shock(point,color){
+  const m=new THREE.Mesh(new THREE.RingGeometry(.5,.6,64),new THREE.MeshBasicMaterial({color,transparent:true,opacity:1,side:THREE.DoubleSide}));
+  m.position.copy(point); m.quaternion.copy(camera.quaternion); scene.add(m); rings.push(m);
+}
+
+/* ---------- input ---------- */
+let mx=0,my=0, target=0, prog=0;
+const ray=new THREE.Raycaster(), mouse=new THREE.Vector2(9,9), cur=$('#cur');
+addEventListener('mousemove',e=>{
+  mx=e.clientX/innerWidth*2-1; my=e.clientY/innerHeight*2-1;
+  mouse.set(mx,-my); cur.style.left=e.clientX+'px'; cur.style.top=e.clientY+'px';
+});
+function readScroll(){target=scrollY/(document.body.scrollHeight-innerHeight);}
+addEventListener('scroll',readScroll); readScroll();
+let hovered=null;
+function pick(){
+  ray.setFromCamera(mouse,camera);
+  const hit=ray.intersectObjects(stations.map(s=>s.children).flat(),false)[0];
+  return hit?hit.object.userData.root:null;
+}
+addEventListener('click',e=>{
+  const h=pick(); if(!h) return;
+  h.userData.pulse=1;
+  shock(h.position.clone(),h.userData.hue);
+  setTimeout(()=>shock(h.position.clone(),0xffffff),120);
+});
+
+/* ---------- nav dots ---------- */
+const nav=$('#nav');
+panels.forEach((p,i)=>{
+  const d=document.createElement('i'); d.title=p.dataset.name||'Launch';
+  d.onclick=()=>scrollTo({top:parseFloat(p.dataset.t)*(document.body.scrollHeight-innerHeight),behavior:'smooth'});
+  nav.appendChild(d);
+});
+const dots=[...nav.children];
+
+/* ---------- countdown ---------- */
+const cd=$('#count');
+function tick(){
+  let d=Math.max(0,FEST_DATE-Date.now())/1000;
+  const v=[['days',d/86400],['hrs',d/3600%24],['min',d/60%60],['sec',d%60]];
+  cd.innerHTML=v.map(([l,n])=>`<div>${String(Math.floor(n)).padStart(2,'0')}<small>${l}</small></div>`).join('');
+}
+tick(); setInterval(tick,1000);
+$('#reg').onclick=e=>{
+  const r=e.target.getBoundingClientRect();
+  shock(camera.position.clone().add(new THREE.Vector3(0,0,-8).applyQuaternion(camera.quaternion)),SUN);
+  e.target.textContent='See you at HELIX ✓';
+};
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock(), look=new THREE.Vector3(), tmp=new THREE.Vector3();
+let lastDot=-1;
+function loop(){
+  const dt=clock.getDelta(), time=clock.elapsedTime;
+  prog+=(target-prog)*Math.min(1,dt*3.5);                  // smoothed scroll
+  const t=Math.min(prog,.999);
+  path.getPoint(t,camera.position);
+  path.getPoint(Math.min(t+.03,1),look);
+  camera.position.x+=mx*1.2; camera.position.y-=my*.8;     // mouse parallax
+  camera.lookAt(look);
+  camera.rotation.z+=Math.sin(t*20)*.04 + (target-prog)*4; // banking on fast scroll
+  camera.fov=60+Math.abs(target-prog)*260; camera.updateProjectionMatrix(); // speed warp
+  pl.position.copy(camera.position);
+
+  helix.rotation.z=time*.05;
+  beads.forEach((b,i)=>b.scale.setScalar(1+Math.sin(time*2+i*.2)*.25));
+  dust.rotation.z=time*.01;
+
+  const h=pick();
+  if(h!==hovered){hovered=h;cur.classList.toggle('hot',!!h);}
+  stations.forEach(s=>{
+    const u=s.userData;
+    u.hover+=((s===hovered?1:0)-u.hover)*.12; u.pulse*=.92;
+    s.rotation.x+=dt*(u.spin+u.hover*2.2); s.rotation.y+=dt*(u.spin*1.4+u.hover*2.8);
+    s.scale.setScalar(1+u.hover*.35+u.pulse*.6+Math.sin(time+u.i)*.03);
+    u.core.material.emissiveIntensity=.25+u.hover*.9+u.pulse*1.5;
+    u.core.material.opacity=.35+u.hover*.4;
+    u.wire.material.color.setHex(u.hue).lerp(new THREE.Color(0xffffff),u.hover*.7);
+  });
+  for(let i=rings.length-1;i>=0;i--){
+    const r=rings[i]; r.scale.addScalar(dt*60); r.material.opacity-=dt*1.6;
+    if(r.material.opacity<=0){scene.remove(r);rings.splice(i,1);}
+  }
+
+  /* panels fade in/out by distance along the path */
+  let best=0,bd=9;
+  panels.forEach((p,i)=>{
+    const d=Math.abs(prog-parseFloat(p.dataset.t));
+    if(d<bd){bd=d;best=i;}
+    const o=Math.max(0,1-d/.085);
+    const e=o*o*(3-2*o);
+    const dir=p.classList.contains('R')?1:-1;
+    p.style.opacity=e;
+    const x=p.classList.contains('hero')?'-50%':'0';
+    p.style.transform=`translate(${x},-50%) translateX(${(1-e)*dir*60}px) scale(${.92+e*.08})`;
+    p.style.pointerEvents=e>.6?'auto':'none';
+  });
+  if(best!==lastDot){
+    lastDot=best; dots.forEach((d,i)=>d.classList.toggle('on',i===best));
+    $('#where').textContent=panels[best].dataset.name||'Launch';
+  }
+  $('#bar').style.width=(prog*100)+'%';
+  $('#hint').style.opacity=prog<.05?1:0;
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+}
+loop();
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+})();
+</script>
+</body>
+</html>
